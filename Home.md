@@ -16,5 +16,7 @@ fine analysis with report countage analysis. what are the zone covered/ not cove
 BWA flags
 ---------------
 BWA generates its specific flag in bam files:
+
 https://gist.github.com/davfre/8596159
+
 We can use XT tag to obtain uniquely mappings reads and all repeats reads.
