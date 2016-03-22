@@ -13,10 +13,4 @@ fine analysis with report countage analysis. what are the zone covered/ not cove
 - pbl snipf --> takes only vcf as input. Besides, new genbank format causes trouble with snepf (Pierre)
 - see  beatrice for eukaryote may needs recalibration
 
-BWA flags
----------------
-BWA generates its specific flag in bam files:
-
-https://gist.github.com/davfre/8596159
-
-We can use XT tag to obtain uniquely mappings reads and all repeats reads.
+Bwa specific: Mapq0 indicates that the read maps to multiple locations.
