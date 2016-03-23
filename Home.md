@@ -8,7 +8,7 @@ fine analysis with report countage analysis. what are the zone covered/ not cove
 - report with covered and unvovered regions
 - Shall we do mapping on unique region ? Search repeated regions.
 - repeated Detection region is not systematic
-- modules load pg1-tools/graph-coverage sophie
+- modules load pfg1-tools/graph-coverage sophie
 - chute de couverture 15kB pbl for  SNPs
 - pbl snipf --> takes only vcf as input. Besides, new genbank format causes trouble with snepf (Pierre)
 - see  beatrice for eukaryote may needs recalibration
