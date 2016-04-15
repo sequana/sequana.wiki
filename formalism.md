@@ -16,3 +16,8 @@ If this is found:
 The files in the list will be copied locally when inititiating the pipelines with 
 
     sequana --init
+
+## Snakefile rules
+
+Create a directory in  ./rules (e.g. myrule1) . In te directory name the snakefile myrule1.rules
+
