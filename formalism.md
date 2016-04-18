@@ -21,3 +21,9 @@ The files in the list will be copied locally when inititiating the pipelines wit
 
 Create a directory in  ./rules (e.g. myrule1) . In te directory name the snakefile myrule1.rules
 
+
+## naming convention
+
+to improve readibility, variable found in the config should be capitalized.
+
+
