@@ -1,11 +1,15 @@
 ## Snakefile rule
 
+Strict
 
-* A rule must be uniquely named and stored in sequana/rules
-* outputs must be placed in a directory that is named after the rule
-* same for logs
+* A rule must be uniquely named and stored in sequana/rules or sequana/pipelines
+
 * all data required by a report must be saved in a json file called after the rule so that it can then be used in a dedicated report
 * report must be named after the rule. This will ensure that when clicking on the dag, we do not need to know the name of the report.
+
+* outputs must be placed in a directory that is named after the rule
+* same for logs
+
 
 ## config file
 
@@ -13,7 +17,7 @@ If this is found:
 
     requirements: ['file_require']
 
-The files in the list will be copied locally when inititiating the pipelines with 
+The files in the list will be copied locally when initialisin the pipeline with 
 
     sequana --init
 
