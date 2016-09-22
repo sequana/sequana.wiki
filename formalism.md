@@ -8,7 +8,7 @@ Strict
 * report must be named after the rule. This will ensure that when clicking on the dag, we do not need to know the name of the report.
 
 * outputs must be placed in a directory that is named after the rule
-* same for logs
+
 
 
 ## config file
@@ -19,15 +19,20 @@ If this is found:
 
 The files in the list will be copied locally when initialisin the pipeline with 
 
-    sequana --init
+    sequana --pipeline myworkflow
 
 ## Snakefile rules
 
-Create a directory in  ./rules (e.g. myrule1) . In te directory name the snakefile myrule1.rules
+Create a directory in  ./rules (e.g. myrule1) . In the directory name the snakefile myrule1.rules
 
 
 ## naming convention
 
-to improve readibility, variable found in the config should be capitalized.
+limit hardcoded names. Every should be abstracted:
+
+    rule great:
+        input: __great__input
+        output: __great__output
+        shell: "run something"
 
 
