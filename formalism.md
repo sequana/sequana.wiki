@@ -9,8 +9,6 @@ Strict
 
 * outputs must be placed in a directory that is named after the rule
 
-
-
 ## config file
 
 If this is found:
@@ -35,4 +33,5 @@ limit hardcoded names. Every should be abstracted:
         output: __great__output
         shell: "run something"
 
-
+##snakefile
+Must contain a list of clickable link in the dag. By defautl none are clickable except the report_something
