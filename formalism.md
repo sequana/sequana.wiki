@@ -47,7 +47,6 @@ limit hardcoded names. Every should be abstracted:
          :third-party executables: pigz, bwa, whatever is used in the run/shell section
 
          Config requirements:
-
              - name + comments/explanation 
 
          """
