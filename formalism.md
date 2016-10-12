@@ -33,5 +33,30 @@ limit hardcoded names. Every should be abstracted:
         output: __great__output
         shell: "run something"
 
-##snakefile
+## docstring
+
+    rule example:
+         """Short title on one line
+
+         Description:
+             indented description on several lines
+             if needed
+
+         :param input: provide the names of the input variables + explanation
+         :return: provide the names of the output variables + explanation
+         :third-party executables: pigz, bwa, whatever is used in the run/shell section
+
+         Config requirements:
+
+             - name + comments/explanation 
+
+         """
+
+
+
+
+
+
+
+### snakefile
 Must contain a list of clickable link in the dag. By defautl none are clickable except the report_something
