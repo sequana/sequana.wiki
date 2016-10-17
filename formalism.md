@@ -3,6 +3,7 @@
 Strict
 
 * A rule must be uniquely named and stored in sequana/rules or sequana/pipelines
+* the special name "report" may not be used
 
 * all data required by a report must be saved in a json file called after the rule so that it can then be used in a dedicated report
 * report must be named after the rule. This will ensure that when clicking on the dag, we do not need to know the name of the report.
