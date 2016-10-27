@@ -52,11 +52,15 @@ limit hardcoded names. Every should be abstracted:
 
          """
 
+### Pipelines
 
-
-
-
-
+a pipeline is stored in sequana/pipelines as a directory. In the directory, you should have at least 5 files. 
+One is compulsary: the pipeline itself named after the directory. For instance, the quality_control pipeline is stored in ./quality_control/ and contains:
+* quality_control.rules a snakefile 
+* README.rst
+* requirements.txt included in README.rst
+* config.yaml
+* dag.png
 
 ### snakefile
 Must contain a list of clickable link in the dag. By defautl none are clickable except the report_something
