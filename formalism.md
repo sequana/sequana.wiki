@@ -13,9 +13,9 @@ Strict
 ## Config file
 Minimalist config file to be compatiable with sequana standalone must contain:
 
-    input_directory
-    input_extension
-    input_pattern
+    input_directory:
+    input_extension:
+    input_pattern:
     input_samples:
         - file1: 
         - file2
