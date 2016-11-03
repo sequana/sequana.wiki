@@ -10,7 +10,15 @@ Strict
 
 * outputs must be placed in a directory that is named after the rule
 
-## config file
+## Config file
+Minimalist config file to be compatiable with sequana standalone must contain:
+
+    input_directory
+    input_extension
+    input_pattern
+    input_samples:
+        - file1: 
+        - file2
 
 If this is found:
 
