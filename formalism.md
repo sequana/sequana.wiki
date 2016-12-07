@@ -28,6 +28,12 @@ The files in the list will be copied locally when initialisin the pipeline with
 
     sequana --pipeline myworkflow
 
+Boolean are very permissive. One can use:
+
+   true|True|TRUE|false|False|FALSE
+   yes|Yes|YES|no|No|NO
+   on|On|ON|off|Off|OFF
+
 ## Snakefile rules
 
 Create a directory in  ./rules (e.g. myrule1) . In the directory name the snakefile myrule1.rules
