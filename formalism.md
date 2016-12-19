@@ -2,7 +2,9 @@
 
 Strict
 
-* A rule must be uniquely named and stored in sequana/rules or sequana/pipelines
+* A rule must be uniquely named and stored in sequana/rules or sequana/pipelines if it is a pipeline
+* The rule must be stored in a directory and its filename must be identical to the directory's name . Its extension must be *.rules*
+
 * the special name "report" may not be used
 
 * all data required by a report must be saved in a json file called after the rule so that it can then be used in a dedicated report
@@ -33,11 +35,6 @@ Boolean are very permissive. One can use:
    true|True|TRUE|false|False|FALSE
    yes|Yes|YES|no|No|NO
    on|On|ON|off|Off|OFF
-
-## Snakefile rules
-
-Create a directory in  ./rules (e.g. myrule1) . In the directory name the snakefile myrule1.rules
-
 
 ## naming convention
 
