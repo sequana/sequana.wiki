@@ -6,13 +6,6 @@ Strict
 * The rule must be stored in a directory and its filename must be identical to the directory's name . Its extension must be *.rules*
 
 
-## others
-* the special name "report" may not be used
-
-* all data required by a report must be saved in a json file called after the rule so that it can then be used in a dedicated report
-* report must be named after the rule. This will ensure that when clicking on the dag, we do not need to know the name of the report.
-
-
 
 ## Config file
 Minimalist config file to be compatiable with sequana standalone must contain:
