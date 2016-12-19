@@ -12,7 +12,7 @@ Strict
 * all data required by a report must be saved in a json file called after the rule so that it can then be used in a dedicated report
 * report must be named after the rule. This will ensure that when clicking on the dag, we do not need to know the name of the report.
 
-* outputs must be placed in a directory that is named after the rule
+
 
 ## Config file
 Minimalist config file to be compatiable with sequana standalone must contain:
@@ -74,6 +74,8 @@ One is compulsary: the pipeline itself named after the directory. For instance, 
 * requirements.txt included in README.rst
 * config.yaml
 * dag.png
+
+* The pipeline must set the output so that the output of a rule is stored in a directory with the name of the rule
 
 ### snakefile
 Must contain a list of clickable link in the dag. By defautl none are clickable except the report_something
