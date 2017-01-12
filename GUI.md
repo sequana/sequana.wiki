@@ -2,15 +2,16 @@
 
 Here are some tests to be done in the GUI.
 
-### Sequana/input
+### Tests with error
 
-```ERROR
+```
 Select a sequana pipeline
 select working directory
 Try to save. There should be a warning about missing input
 ```
-***
-```CORRECT
+
+### Tests that should work
+```
 Select a sequana pipeline
 select working directory
 Select input directory
