@@ -1,5 +1,0 @@
-
-Tools are installed within a Conda environment but there are some caveats to be aware of.
-We use Bioconda channel but the graphviz package will not work due to a glibc version. So we must install graphviz using the standard channel as follows:
-
-    conda install --override-channels -c anaconda graphviz=2.38.0
