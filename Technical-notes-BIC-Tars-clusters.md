@@ -10,3 +10,12 @@ Temporary directory
     scontrol show conf | grep -i tmpfs
     # set this env variable before calling sequana on TARS
     export TMPDIR=/local/scratch/
+
+
+conda from scratch
+=======================
+
+as usual but you need to set the full path of the activate executable
+
+    source /home/..../condaenvs/py35/bin/activate py35
+
