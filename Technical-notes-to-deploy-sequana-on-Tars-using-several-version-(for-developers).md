@@ -32,5 +32,18 @@ Edit the setup.py and replace name="sequana" by e.g. name="sequana_develop" and 
 
 Finally, create your module using sequana_develop and the name for the module.
 
+COnda info
+==============
+Tools are installed within a Conda environment but there are some caveats to be aware of.
+We use Bioconda channel but the graphviz package will not work due to a glibc version. So we must install graphviz using the standard channel as follows:
+
+    conda install --override-channels -c anaconda graphviz=2.38.0
+
+Temporary directory
+=========================
+    # get the temporary directory to be used
+    scontrol show conf | grep -i tmpfs
+    # set this env variable before calling sequana on TARS
+    export TMPDIR=/local/scratch/
 
 
