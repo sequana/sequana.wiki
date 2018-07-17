@@ -4,23 +4,23 @@ VCF filter
 The sequana_vcf_filter standalone is a simple VCF filter tool for VCF file version 4.1
 It can filter the quality and any INFO field based on simple criteria. You can add as many filters as you want. 
 
-For instance, to filter the DP field, one can use::
+For instance, to filter the DP field, one can use:
 
     --filter "DP<50"
 
-The quality itself has its own argument::
+The quality itself has its own argument:
 
-   --quality 50
+    --quality 50
 
 See sequana_vcf_filter --help for other possible syntax including AND and OR logic. 
 
 In addition to common comparison with scalar field, one can filter variants on fields that are list. 
 For instance the DP4 field is actually a list of 4 items. To apply a filter based on the first item only, one can 
-do::
+do:
 
     --filter "DP4[0]<10"
 
-One can also add items and apply a filter::
+One can also add items and apply a filter:
 
     --filter "sum(DP4[0], DP4[1])<20"
 
@@ -33,7 +33,7 @@ Finally, there are 4 others optional filters that can be applied:
 
 Those criteria depends on the polymorphic nature of the SNP and needed to be hard-coded. 
 
-:polymorphic: A variant is polymorphic if the alternate is NOT equal to "." character.
+**polymorphic** A variant is polymorphic if the alternate is NOT equal to "." character.
 
 If a variant is polymorphic, computation should be performed on the alternate, otherwise on the reference. 
 
@@ -66,33 +66,37 @@ minimum depth strand
 Here again, we need to distinguish between reference and alternate and use the DP4 field.
 For the non-polymorphic case::
 
-  RF < minimum_depth_strand
-  RR < minimum_depth_strand
+    RF < minimum_depth_strand
+    RR < minimum_depth_strand
 
 while for polymorphic case, we need to us the alternate::
 
-  AF < minimum_depth_strand
-  AR < minimum_depth_strand
+    AF < minimum_depth_strand
+    AR < minimum_depth_strand
 
 ratio
 -----
 
 Again, two cases. 
 For non polymorphic case, we test the reference divided by sum of reference and alternate, for the 
-forward and the reverse cases ::
+forward and the reverse cases::
 
-  RF / (RF + AF) < ratio
-  RR / (RR + AR) < ratio
+    RF / (RF + AF) < ratio
+    RR / (RR + AR) < ratio
   
 similarly for the polymorphic case::
   
-  AF / (RF + AF) < ratio
-  AR / (RR + AR) < ratio
+    AF / (RF + AF) < ratio
+    AR / (RR + AR) < ratio
 
 Usage
 -----
 
 ::
 
-    sequana_vcf_filter --input CNRVC100246_AGTCAA_L001_R1_001.fq.vcf  --output filtered.vcf --level DEBUG --apply-indel-filter --apply-dp4-filter --apply-af1-filter --qual 50 --filter "MQ<30" --filter "PV4[0]<0.001" --filter "PV4[2]<0.001" --filter "PV4[3]<0.001" --level INFO
+    sequana_vcf_filter --input CNRVC100246_AGTCAA_L001_R1_001.fq.vcf  --output filtered.vcf 
+        --level DEBUG --apply-indel-filter --apply-dp4-filter --apply-af1-filter 
+        --qual 50 
+        --filter "MQ<30" 
+        --filter "PV4[0]<0.001" --filter "PV4[2]<0.001" --filter "PV4[3]<0.001" 
 
