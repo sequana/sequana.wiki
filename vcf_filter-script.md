@@ -96,7 +96,7 @@ Usage
 
     sequana_vcf_filter --input CNRVC100246_AGTCAA_L001_R1_001.fq.vcf  --output filtered.vcf 
         --level DEBUG --apply-indel-filter --apply-dp4-filter --apply-af1-filter 
-        --qual 50 
+        --quality 50 
         --filter "MQ<30" 
         --filter "PV4[0]<0.001" --filter "PV4[2]<0.001" --filter "PV4[3]<0.001" 
 
