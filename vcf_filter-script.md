@@ -12,6 +12,9 @@ It provides the **sequana_vcf_filter** standalone that is a simple VCF filter to
 
 It can filter the quality and any INFO field based on simple criteria. You can add as many filters as you want. 
 
+Simple filters
+-----------------
+
 For instance, to filter the DP field, one can use:
 
     --filter "DP<50"
@@ -31,6 +34,28 @@ do:
 One can also add items and apply a filter:
 
     --filter "sum(DP4[0], DP4[1])<20"
+
+
+PV4 filter
+--------------
+
+The PV4 INFO is a list of 4 items that are P-values for strand bias, baseQ bias, mapQ bias and tail distance bias.
+Only the first, third and fourth one are required to be less than 0.001 and should be provided as follows:
+ 
+    --filter "PV4[0]<0.001"
+    --filter "PV4[2]<0.001"
+    --filter "PV4[3]<0.001"
+
+Note that index starts at I-1 so the first element is 0, third element is 2 and so one.
+
+INDEL
+----------
+
+All entries that contains the word "INDEL" are considered as INDELs. 
+All reference and alternate that contains commas are considered INDELs
+
+INDELs can be filtered out using the *--apply-indel-filter** argument.
+
 
 Other non-simple filters
 -------------------------------
@@ -99,28 +124,6 @@ similarly for the polymorphic case:
     AF / (RF + AF) < ratio
     AR / (RR + AR) < ratio
 
-INDEL
---------
-
-PV4 filter
---------------
-
-The PV4 INFO is a list of 4 items that are P-values for strand bias, baseQ bias, mapQ bias and tail distance bias.
-Only the first, third and fourth one are required to be less than 0.001 and should be provided as follows:
- 
-    --filter "PV4[0]<0.001"
-    --filter "PV4[2]<0.001"
-    --filter "PV4[3]<0.001"
-
-Note that index starts at I-1 so the first element is 0, third element is 2 and so one.
-
-INDEL
-----------
-
-All entries that contains the word "INDEL" are considered as INDELs. 
-All reference and alternate that contains commas are considered INDELs
-
-INDELs can be filtered out using the *--apply-indel-filter** argument.
 
 
 Usage
