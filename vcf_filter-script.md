@@ -24,7 +24,7 @@ One can also add items and apply a filter:
 
     --filter "sum(DP4[0], DP4[1])<20"
 
-Finally, there are 4 others optional filters that can be applied: 
+There are 4 others optional filters that can be applied: 
 
 * ratio
 * depth
@@ -89,9 +89,34 @@ similarly for the polymorphic case:
     AF / (RF + AF) < ratio
     AR / (RR + AR) < ratio
 
+INDEL
+--------
+
+PV4 filter
+--------------
+
+The PV4 INFO is a list of 4 items that are P-values for strand bias, baseQ bias, mapQ bias and tail distance bias.
+Only the first, third and fourth one are required to be less than 0.001 and should be provided as follows:
+ 
+    --filter "PV4[0]<0.001"
+    --filter "PV4[2]<0.001"
+    --filter "PV4[3]<0.001"
+
+Note that index starts at I-1 so the first element is 0, third element is 2 and so one.
+
+INDEL
+----------
+
+All entries that contains the word "INDEL" are considered as INDELs. 
+All reference and alternate that contains commas are considered INDELs
+
+INDELs can be filtered out using the *--apply-indel-filter** argument.
+
+
 Usage
 -----
 
+The usage for sequana_vcf_filter should look like:
 
     sequana_vcf_filter --input CNRVC100246_AGTCAA_L001_R1_001.fq.vcf  --output filtered.vcf 
         --level DEBUG --apply-indel-filter --apply-dp4-filter --apply-af1-filter 
