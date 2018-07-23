@@ -1,7 +1,15 @@
 VCF filter
 ==========
 
-The sequana_vcf_filter standalone is a simple VCF filter tool for VCF file version 4.1
+Introduction
+----------------
+
+On TARs (Pasteur cluster), you can load sequana as follows:
+
+    module load sequana/X.Y.Z
+
+It provides the **sequana_vcf_filter** standalone that is a simple VCF filter tool for VCF file version 4.1
+
 It can filter the quality and any INFO field based on simple criteria. You can add as many filters as you want. 
 
 For instance, to filter the DP field, one can use:
@@ -12,7 +20,7 @@ The quality itself has its own argument:
 
     --quality 50
 
-See sequana_vcf_filter --help for other possible syntax including AND and OR logic. 
+See **sequana_vcf_filter --help** for other possible syntax including AND and OR logic. 
 
 In addition to common comparison with scalar field, one can filter variants on fields that are list. 
 For instance the DP4 field is actually a list of 4 items. To apply a filter based on the first item only, one can 
@@ -24,6 +32,8 @@ One can also add items and apply a filter:
 
     --filter "sum(DP4[0], DP4[1])<20"
 
+Other non-simple filters
+-------------------------------
 There are 4 others optional filters that can be applied: 
 
 * ratio
