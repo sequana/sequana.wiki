@@ -64,12 +64,12 @@ minimum depth strand
 --------------------
 
 Here again, we need to distinguish between reference and alternate and use the DP4 field.
-For the non-polymorphic case::
+For the non-polymorphic case:
 
     RF < minimum_depth_strand
     RR < minimum_depth_strand
 
-while for polymorphic case, we need to us the alternate::
+while for polymorphic case, we need to us the alternate:
 
     AF < minimum_depth_strand
     AR < minimum_depth_strand
@@ -79,12 +79,12 @@ ratio
 
 Again, two cases. 
 For non polymorphic case, we test the reference divided by sum of reference and alternate, for the 
-forward and the reverse cases::
+forward and the reverse cases:
 
     RF / (RF + AF) < ratio
     RR / (RR + AR) < ratio
   
-similarly for the polymorphic case::
+similarly for the polymorphic case:
   
     AF / (RF + AF) < ratio
     AR / (RR + AR) < ratio
@@ -92,7 +92,6 @@ similarly for the polymorphic case::
 Usage
 -----
 
-::
 
     sequana_vcf_filter --input CNRVC100246_AGTCAA_L001_R1_001.fq.vcf  --output filtered.vcf 
         --level DEBUG --apply-indel-filter --apply-dp4-filter --apply-af1-filter 
