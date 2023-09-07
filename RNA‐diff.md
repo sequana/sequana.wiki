@@ -1,4 +1,10 @@
 # Interaction
+
+See:
+https://github.com/tavareshugo/tutorial_DESeq2_contrasts/blob/main/DESeq2_contrasts.md
+
+https://www.bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html
+
 ```
 library(DESeq2)
 
