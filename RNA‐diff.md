@@ -5,6 +5,7 @@ https://github.com/tavareshugo/tutorial_DESeq2_contrasts/blob/main/DESeq2_contra
 
 https://www.bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html
 
+## Input
 counts_raw.csv can be found in the `counts` folder in the rnadiff analysis folder.
 
 design_interaction.csv:
@@ -23,6 +24,8 @@ design_interaction.csv:
 | G1    | K     | I         |
 | G2    | K     | I         |
 | G3    | K     | I         |
+
+## Code
 
 ```
 library(DESeq2)
