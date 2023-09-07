@@ -6,6 +6,7 @@ https://github.com/tavareshugo/tutorial_DESeq2_contrasts/blob/main/DESeq2_contra
 https://www.bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html
 
 | label | clone | infection |
+|---|---|---|
 | A1    | CR    | NI        |
 | A2    | CR    | NI        |
 | A3    | CR    | NI        |
