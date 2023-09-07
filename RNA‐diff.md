@@ -1,5 +1,6 @@
 # Interaction
-`library(DESeq2)
+```
+library(DESeq2)
 
 counts = read.csv("rnadiff/counts/counts_raw.csv", header=T, check.names=F, row.names=1)
 target = read.csv("design_interaction.csv", header=T, row.names=1)
@@ -35,4 +36,5 @@ subset(res, padj < 0.05)
 res = res[order(res[,"padj"]),]
 write.table(res, "rnadiff_interaction.csv",
             row.names=TRUE,
-            sep=",")`
+            sep=",")
+```
