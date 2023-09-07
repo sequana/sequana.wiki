@@ -5,6 +5,10 @@ https://github.com/tavareshugo/tutorial_DESeq2_contrasts/blob/main/DESeq2_contra
 
 https://www.bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html
 
+counts_raw.csv can be found in the `counts` folder in the rnadiff analysis folder.
+
+design_interaction.csv:
+
 | label | clone | infection |
 |---|---|---|
 | A1    | CR    | NI        |
