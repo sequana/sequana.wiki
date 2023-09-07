@@ -25,7 +25,7 @@ design_interaction.csv:
 | G2    | K     | I         |
 | G3    | K     | I         |
 
-## Code
+## Statistical test (R)
 
 ```
 library(DESeq2)
@@ -65,4 +65,40 @@ res = res[order(res[,"padj"]),]
 write.table(res, "rnadiff_interaction.csv",
             row.names=TRUE,
             sep=",")
+```
+
+## Interactive plots in Jupyter (Python)
+
+```
+gene_options = list(pd.read_csv("output/rnadiff_interaction.csv")\
+               .query("padj < 0.05").index)
+
+counts_df = pd.read_csv("rnadiff/counts/counts_normed.csv") 
+design_df = pd.read_csv("design_interaction.csv").set_index("label")
+
+df = pd.concat([counts_df.T,design_df],axis=1)
+
+def interactive_counts(gene_options, counts_df, design_df, annot_df=None):
+    """
+    gene_option: a list of ids corresponding in ids in the counts matrix
+    counts_df: the count matrix
+    design_df: the RNA-seq design of the experiment
+    annot_df: a pandas DataFrame with ids as index and a MultiIndex column ("annotation", "gene_name")
+    """
+    @interact(gene=Dropdown(options=gene_options,disabled=False),
+          group=Dropdown(options=list(design_df.columns)))
+    def plot_counts(gene, group):
+        try:
+            if gene == '':
+                display(counts_df.T)
+            else:
+                df.sort_values(group, inplace=True)
+                sns.swarmplot(x=group, y=gene, data=df)
+                plt.xticks(rotation=45)
+                if isinstance(annot_df, pd.DataFrame):
+                    plt.title(annot_df.loc[gene, ("annotation", "gene_name")])
+        except Exception as e:
+            print(e)
+
+interactive_counts(gene_options, counts_df, design_df)
 ```
