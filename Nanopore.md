@@ -2,9 +2,9 @@
 
 There are 3 categories to be found in various nanopore runs:
 
-pass: reads have an average quality score > Q7
-fail: reads have an average quality score < Q7
-skip: reads that were not basecalled due to time constraints
+* pass: reads have an average quality score > Q7
+* fail: reads have an average quality score < Q7
+* skip: reads that were not basecalled due to time constraints
 
 
 
