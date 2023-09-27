@@ -38,5 +38,5 @@ Finally, there is also a common metric called **combined score** that is  the co
     c = -log(p) * oddsRatio
 
 
-
+The combined score provides a compromise between both methods and in several benchmarks we show that it reports the best rankings when compared with the other scoring schemes.
 
