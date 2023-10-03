@@ -23,6 +23,11 @@ The **odds ratio** is copumted using the formula:
 
     oddsRatio = (A * D ) / (B * C)
 
+or equivalently:
+
+    oddsRatio = (A /  B ) / (C / D)
+
+
 where A, B, C, D can be placed in a contingency table as follows:
 
 |                  | In Predefined Gene Set | Not in Predefined Gene Set |
@@ -30,7 +35,7 @@ where A, B, C, D can be placed in a contingency table as follows:
 | In Input Set     | A                      | B                         | 
 | Not in Input Set | C                      | D                         |
 
-This formula compares the odds of finding genes in the input set that are also in the predefined gene set (A) to the odds of finding genes in the input set that are not in the predefined gene set (B) relative to the odds of genes outside the input set that are in the predefined gene set (C) to the odds of genes outside the input set that are not in the predefined gene set (D).
+This formula first computes the odds of finding genes in the input set that are also in the predefined gene set (A) to the input set that are not in the predefined gene set (B). It then computes a second odds that is the number of genes outside the input set that are in the predefined gene set (C) compared to the genes outside the input set that are not in the predefined gene set (D). The odd ratio is the ratio of these two odds.
 
 
 Finally, there is also a common metric called **combined score** that is  the combination of the p-value and odds ratio calculated  as follows:
