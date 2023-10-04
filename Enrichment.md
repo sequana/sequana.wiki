@@ -19,23 +19,32 @@ The test assess the likelihood of observing the overlap between the input set an
 
 The **q-value** is the adjusted p-value using e.g. BH method for correction for multiple hypotheses testing. 
 
-The **odds ratio** is copumted using the formula:
+The **odds ratio** is another common metric reported
 
-    oddsRatio = (A * D ) / (B * C)
+If we consider this contingency matrix
 
-or equivalently:
+|                 | In query               | Not in query              |
+|-----------------|------------------------|---------------------------|
+| In Gene Set     | A                      | B                         | 
+| Not in Gene Set | C                      | D                         |
 
-    oddsRatio = (A /  B ) / (C / D)
+we can derive some useful extra variable:
 
+- m = a + b ,that is the length of a gene set to be tested for enrichment (e.g, a COG set, a pathway).
+- k = a + c ,that is the length of the genes to be tested for enrichment (e.g. differentially expressed genes).
 
-where A, B, C, D can be placed in a contingency table as follows:
+There are different ways of computing the odds ratio. In Enrichr the Odds Ratio is computed as
 
-|                  | In Predefined Gene Set | Not in Predefined Gene Set |
-|------------------|------------------------|---------------------------|
-| In Input Set     | A                      | B                         | 
-| Not in Input Set | C                      | D                         |
+    oddsRatio = (A * D ) / (B * C) = ( A / B ) / ( C / D)
 
-This formula first computes the odds of finding genes in the input set that are also in the predefined gene set (A) to the input set that are not in the predefined gene set (B). It then computes a second odds that is the number of genes outside the input set that are in the predefined gene set (C) compared to the genes outside the input set that are not in the predefined gene set (D). The odd ratio is the ratio of these two odds.
+Other formula is (GSEApy):
+
+    oddsRatio = ((A + 0.5) * (bg - m + 0.5)) / (
+            (m + 0.5) * (k - x + 0.5)
+        )  
+
+where the 0.5 is used as a Haldane-Anscombe correction and *bg* is the background.
+
 
 
 Finally, there is also a common metric called **combined score** that is  the combination of the p-value and odds ratio calculated  as follows:
