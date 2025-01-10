@@ -58,3 +58,21 @@ The combined score provides a compromise between both methods and in several ben
 # background
 
 background should be all genes available in the annotated database.
+
+# Fold enrichment
+
+This is simply a ratio  of number of genes with the term within a set, and the number of genes with the term in the background.
+
+    fold enrichment = (A * D ) / (B * C) = ( A / B ) / ( C / D)
+
+Numerical example with 3 genes in your set and no others in the background would give a high fold enrichment (x100): 
+
+    (3 / 100) / (3 /10000)
+
+Note that you may also have a small contiguity correction that would explain slight differences (e.g. a correction of -0.5 is applied on tritrypdb website for low values of A and/or C). 
+
+    fold enrichment =  ( (A+0.5) / (B+0.5) ) / ( (C+0.5) / (D+0.5))
+
+
+
+
