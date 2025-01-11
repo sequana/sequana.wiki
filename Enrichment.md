@@ -23,15 +23,27 @@ The **odds ratio** is another common metric reported
 
 If we consider this contingency matrix
 
-|                 | In query               | Not in query              |
-|-----------------|------------------------|---------------------------|
-| In Gene Set     | A                      | B                         | 
-| Not in Gene Set | C                      | D                         |
+|                 | In query               | Not in query              |   row total           |
+|-----------------|------------------------|---------------------------|-----------------------|
+| In Gene Set     | A                      | B                         |    a+b                |
+| Not in Gene Set | C                      | D                         |   c+d                 |
+| column total    |                                                    |  a+b+c+d=background   |
 
 we can derive some useful extra variable:
 
-- m = a + b ,that is the length of a gene set to be tested for enrichment (e.g, a COG set, a pathway).
-- k = a + c ,that is the length of the genes to be tested for enrichment (e.g. differentially expressed genes).
+- m = a + b, that is the length of a gene set to be tested for enrichment (e.g, a COG set, a pathway).
+- k = a + c, that is the length of the genes to be tested for enrichment (e.g. differentially expressed genes).
+- n = c + d, 
+- x = a
+
+where:
+- x are the overlapping genes,
+- b (m-x) are the genes in the annotated set - overlapping genes,
+- c (k-x) are the genes in the input set - overlapping genes,
+- d (bg-m-k+x) are the 20,000 genes (or total genes in the background) - genes in the annotated set - genes     in the input set + overlapping genes
+
+
+background (total number of genes) is : a+b+c+d.
 
 There are different ways of computing the odds ratio. In Enrichr the Odds Ratio is computed as
 
@@ -45,11 +57,15 @@ Other formula is (GSEApy):
 
 where the 0.5 is used as a Haldane-Anscombe correction and *bg* is the background.
 
+Another method (also gseapy new version):
 
+    oddsRatio = (a* x * d) / max( 1*b*c,1)
 
 Finally, there is also a common metric called **combined score** that is  the combination of the p-value and odds ratio calculated  as follows:
 
     c = -log(p) * oddsRatio
+
+this requires that oddsRatio is defined. this may not be the case when e.g. b or c is null. hence the max() function is gseapy. this may lead to very different pvalue (That are always defined).
 
 
 The combined score provides a compromise between both methods and in several benchmarks we show that it reports the best rankings when compared with the other scoring schemes.
@@ -63,16 +79,13 @@ background should be all genes available in the annotated database.
 
 This is simply a ratio  of number of genes with the term within a set, and the number of genes with the term in the background.
 
-    fold enrichment = (A * D ) / (B * C) = ( A / B ) / ( C / D)
+    fold enrichment = (x/n) / (N/M)
 
 Numerical example with 3 genes in your set and no others in the background would give a high fold enrichment (x100): 
 
     (3 / 100) / (3 /10000)
 
-Note that you may also have a small contiguity correction that would explain slight differences (e.g. a correction of -0.5 is applied on tritrypdb website for low values of A and/or C). 
-
-    fold enrichment =  ( (A+0.5) / (B+0.5) ) / ( (C+0.5) / (D+0.5))
-
+Note that you may also have a small contiguity correction that would explain slight differences.
 
 
 
