@@ -27,7 +27,7 @@ If we consider this contingency matrix
 |-----------------|------------------------|---------------------------|-----------------------|
 | In Gene Set     | A                      | B                         |    n                  |
 | Not in Gene Set | C                      | D                         |   c+d                 |
-| column total    |      N                                              |  a+b+c+d=background   |
+| column total    |      N                      |                        |  a+b+c+d=background   |
 
 we can derive some useful extra variables:
 
