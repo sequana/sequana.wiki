@@ -2,13 +2,13 @@ Here are some useful definition for the enrichment analysis used within Sequana
 
 # Gene set
 
-A _gene set_ refers to a predefined group or collection of genes that share a common biological characteristic, function, or regulatory mechanism. These sets are typically used to analyze and interpret large-scale genomic data, such as those generated from RNA sequencing. It can also be an annotated set from prior knowledge. A well-known gene set is the Gene Ontology (GO) gene set, which categorizes genes into three main domains: biological processes, molecular functions, and cellular components. Researchers can use these GO gene sets to analyze the functional roles of genes in their experiments.
+A _gene set_ refers to a predefined group or collection of genes that share a common biological characteristic, function, or regulatory mechanism. These sets are typically used to analyze and interpret large-scale genomic data, such as those generated from RNA sequencing. It can also be an annotated set from prior knowledge. A well-known gene set is the Gene Ontology (GO) gene set, which categorises genes into three main domains: biological processes, molecular functions, and cellular components. Researchers can use these GO gene sets to analyse the functional roles of genes in their experiments.
 
 When assigning a gene to a gene set, we can consider two categories: _crisp_ and _fuzzzy_. A crisp set has clear, binary membership values (0 or 1) and represents sets with well-defined boundaries. A fuzzy set allows for degrees of membership between 0 and 1, accommodating uncertainty and representing sets with vague or gradual boundaries. 
 
 # What is enrichment analysis
 
-Enrichment analysis assesses whether a specific input set of genes is statistically associated with predefined gene sets representing biological functions or pathways, revealing their functional relevance. In other terms, enrichment analysis checks whether the input set of genes overlaps with any of the input gene sets.
+Enrichment analysis assesses whether a specific input set of genes is statistically associated with predefined gene sets representing biological functions or pathways, revealing their functional relevance. In other terms, enrichment analysis checks whether the input set of genes overlaps with any of the input gene sets. The input set of genes is referred to as the query hereafter.
 
 # scores
 
@@ -19,53 +19,52 @@ The test assess the likelihood of observing the overlap between the input set an
 
 The **q-value** is the adjusted p-value using e.g. BH method for correction for multiple hypotheses testing. 
 
-The **odds ratio** is another common metric reported
+The **odds ratio** is the statistic used by the fisher test.
 
 If we consider this contingency matrix
 
 |                 | In query               | Not in query              |   row total           |
 |-----------------|------------------------|---------------------------|-----------------------|
-| In Gene Set     | A                      | B                         |    a+b                |
+| In Gene Set     | A                      | B                         |    n                  |
 | Not in Gene Set | C                      | D                         |   c+d                 |
-| column total    |                                                    |  a+b+c+d=background   |
+| column total    |      N                                              |  a+b+c+d=background   |
 
-we can derive some useful extra variable:
+we can derive some useful extra variables:
 
-- m = a + b, that is the length of a gene set to be tested for enrichment (e.g, a COG set, a pathway).
-- k = a + c, that is the length of the genes to be tested for enrichment (e.g. differentially expressed genes).
-- n = c + d, 
-- x = a
+- n = a + b, that is the length of a gene set to be tested for enrichment (e.g, a COG set, a pathway).
+- N = a + c, that is the length of the genes to be tested for enrichment (e.g. differentially expressed genes).
 
-where:
-- x are the overlapping genes,
-- b (m-x) are the genes in the annotated set - overlapping genes,
-- c (k-x) are the genes in the input set - overlapping genes,
-- d (bg-m-k+x) are the 20,000 genes (or total genes in the background) - genes in the annotated set - genes     in the input set + overlapping genes
-
+- x = a, number of overlapping genes between the gene set (e.g. from a GO term, a pathway) and the query (gene to test for enrichment).
+- b (n-x) are the genes in the annotated set - overlapping genes,
+- c (N-x) are the genes in the input set - overlapping genes,
+- d (bg-n-N+x) are the 20,000 genes (or total genes in the background) - genes in the annotated set - genes     in the input set + overlapping genes
 
 background (total number of genes) is : a+b+c+d.
 
-There are different ways of computing the odds ratio. In Enrichr the Odds Ratio is computed as
+The odds ratio is computed as 
 
     oddsRatio = (A * D ) / (B * C) = ( A / B ) / ( C / D)
 
-Other formula is (GSEApy):
+Other formula may add a 0.5 correction to A, B, C, and D for  contiguity correction. 
 
-    oddsRatio = ((A + 0.5) * (bg - m + 0.5)) / (
-            (m + 0.5) * (k - x + 0.5)
+    oddsRatio = ((A + 0.5) * (D + 0.5)) / (
+            (B + 0.5) * (C + 0.5)
         )  
 
-where the 0.5 is used as a Haldane-Anscombe correction and *bg* is the background.
+where the 0.5 is used as a Haldane-Anscombe correction.
 
-Another method (also gseapy new version):
+Another method (gseapy v1.1.4):
 
     oddsRatio = (a* x * d) / max( 1*b*c,1)
+
+this prevent the oddsRatio to be infinite if B or C is null (e.g. x==N). 
+
 
 Finally, there is also a common metric called **combined score** that is  the combination of the p-value and odds ratio calculated  as follows:
 
     c = -log(p) * oddsRatio
 
-this requires that oddsRatio is defined. this may not be the case when e.g. b or c is null. hence the max() function is gseapy. this may lead to very different pvalue (That are always defined).
+this requires that oddsRatio is defined. this may not be the case when e.g. b or c is null. hence the max() function in gseapy. this may lead to  different pvalue .
 
 
 The combined score provides a compromise between both methods and in several benchmarks we show that it reports the best rankings when compared with the other scoring schemes.
