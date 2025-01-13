@@ -8,11 +8,11 @@ When assigning a gene to a gene set, we can consider two categories: _crisp_ and
 
 # What is enrichment analysis
 
-Enrichment analysis assesses whether a specific input set of genes is statistically associated with predefined gene sets representing biological functions or pathways, revealing their functional relevance. In other terms, enrichment analysis checks whether the input set of genes overlaps with any of the input gene sets. The input set of genes is referred to as the query hereafter.
+Enrichment analysis assesses whether a specific input set of genes (not a gene set but rather a query such as set of differentiated genes) is statistically associated with predefined gene sets. In other terms, enrichment analysis checks whether the query overlaps with any of the input gene sets. 
 
 # scores
 
-There are quite a few metrics used in enrichments. 
+There are quite a few metrics used in enrichment analysis. 
 
 The **p-value** uses standard statistical method such as Fisher's exact test or hypergeometric test. This is usually based on a binomial proportion test that assumes a binomial distribution and independence for probability of any gene belonging to any set.
 The test assess the likelihood of observing the overlap between the input set and the predefined set by random chance.
@@ -55,7 +55,7 @@ where the 0.5 is used as a Haldane-Anscombe correction.
 
 Another method (gseapy v1.1.4):
 
-    oddsRatio = (a* x * d) / max( 1*b*c,1)
+    oddsRatio = (a* d) / max( 1*b*c,1)
 
 this prevent the oddsRatio to be infinite if B or C is null (e.g. x==N). 
 
